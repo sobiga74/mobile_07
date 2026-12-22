@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickFix Mobiles | Your phone, fixed the same day</title>
+<meta name="description" content="QuickFix Mobiles is a mobile repair shop. Screen replacement, battery change, charging port repair and software updates. Open every day, 10 AM to 8 PM.">
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #1E3A8A;
+  --background-color: #F1F5F9;
+  --accent-color: #C2410C;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+/* ---------- BASIC SETUP ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;      /* menu clicks scroll smoothly */
+  scroll-padding-top: 90px;     /* keeps headings clear of the sticky header */
+}
+
+body {
+  font-family: var(--body-font);
+  color: var(--text-color);
+  background-color: var(--background-color);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  color: var(--main-color);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.9rem;
+  margin-bottom: 12px;
+}
+
+section {
+  padding: 70px 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-intro {
+  margin-bottom: 32px;
+  max-width: 620px;
+}
+
+/* A white panel used for cards and boxes */
+.panel {
+  background-color: white;
+  border-radius: var(--corner);
+  padding: 26px;
+  border: 1px solid var(--background-color);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- BUTTONS ---------- */
+.button {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: white;
+  font-family: var(--heading-font);
+  font-size: 1.05rem;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--corner);
+  cursor: pointer;
+  transition: transform var(--hover-time), box-shadow var(--hover-time);
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- HEADER ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--main-color);
+  padding: 12px 20px;
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.logo {
+  font-family: var(--heading-font);
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: var(--corner);
+  transition: background-color var(--hover-time);
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background-color: var(--accent-color);
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  background-color: var(--main-color);
+  text-align: center;
+  padding: 90px 20px 100px;
+}
+
+.hero-emoji {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  color: white;
+  max-width: 520px;
+  margin: 0 auto 30px;
+}
+
+/* ---------- SERVICES ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  text-align: center;
+  transition: transform var(--hover-time), box-shadow var(--hover-time);
+}
+
+.card:hover {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.16);
+}
+
+.card-emoji {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-family: var(--heading-font);
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--accent-color);
+}
+
+/* ---------- OPENING HOURS ---------- */
+.hours-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hours-time {
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--main-color);
+}
+
+.status {
+  font-family: var(--heading-font);
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: white;
+  padding: 10px 22px;
+  border-radius: var(--corner);
+  background-color: var(--text-color);
+}
+
+.status.open {
+  background-color: var(--main-color);
+}
+
+.status.closed {
+  background-color: var(--accent-color);
+}
+
+.small-note {
+  font-size: 0.85rem;
+  margin-top: 14px;
+}
+
+/* ---------- FAQS ---------- */
+.faq-item {
+  padding: 0;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  background-color: white;
+  color: var(--main-color);
+  font-family: var(--heading-font);
+  font-size: 1.05rem;
+  font-weight: bold;
+  padding: 18px 22px;
+  border: none;
+  cursor: pointer;
+}
+
+.faq-icon {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  transition: transform var(--hover-time);
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);   /* turns the + into an x */
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 22px 20px;
+}
+
+.faq-item.active .faq-answer {
+  display: block;
+}
+
+/* ---------- CONTACT ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.contact-grid h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background-color: var(--main-color);
+  color: white;
+  text-align: center;
+  padding: 26px 20px;
+  font-size: 0.9rem;
+}
+
+/* ---------- SCROLL ANIMATION ---------- */
+/* Sections start hidden and lower down, then fade in and move up. */
+.js .fade-in {
+  opacity: 0;
+  transform: translateY(var(--fade-distance));
+  transition: opacity var(--fade-time), transform var(--fade-time);
+}
+
+.js .fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- TABLETS ---------- */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- MOBILE PHONES ---------- */
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 130px;
+  }
+
+  section {
+    padding: 50px 16px;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .header-inner {
+    justify-content: center;
+  }
+
+  nav ul {
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    padding: 6px 8px;
+  }
+
+  .hero {
+    padding: 60px 16px 70px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .cards,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* People who switch off animations on their device see no movement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#home">📱 QuickFix Mobiles</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-emoji" aria-hidden="true">📱🔧</div>
+    <h1>Your phone, fixed the same day</h1>
+    <p>Friendly mobile repairs for students and families nearby.</p>
+    <a class="button" href="#services">See Our Services</a>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="fade-in" id="about">
+  <div class="container">
+    <h2>👋 About Us</h2>
+    <div class="panel">
+      <p>QuickFix Mobiles is a mobile repair shop for students and families nearby. Bring your phone in, and we will work to fix it the same day.</p>
+      <p style="margin-top: 12px;">Add details here</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="fade-in" id="services">
+  <div class="container">
+    <h2>🛠️ Our Services</h2>
+    <p class="section-intro">Simple repairs with clear prices.</p>
+    <div class="cards">
+      <div class="panel card">
+        <div class="card-emoji" aria-hidden="true">📱</div>
+        <h3>Screen replacement</h3>
+        <p class="price">Rs. 1500</p>
+      </div>
+      <div class="panel card">
+        <div class="card-emoji" aria-hidden="true">🔋</div>
+        <h3>Battery change</h3>
+        <p class="price">Rs. 800</p>
+      </div>
+      <div class="panel card">
+        <div class="card-emoji" aria-hidden="true">🔌</div>
+        <h3>Charging port repair</h3>
+        <p class="price">Rs. 500</p>
+      </div>
+      <div class="panel card">
+        <div class="card-emoji" aria-hidden="true">⚙️</div>
+        <h3>Software update</h3>
+        <p class="price">Rs. 300</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPENING HOURS SECTION -->
+<section class="fade-in" id="hours">
+  <div class="container">
+    <h2>🕙 Opening Hours</h2>
+    <div class="panel">
+      <div class="hours-box">
+        <div>
+          <p>Open every day</p>
+          <p class="hours-time">10 AM to 8 PM</p>
+        </div>
+        <p class="status" id="shop-status" aria-live="polite">Checking...</p>
+      </div>
+      <p class="small-note">The Open or Closed label uses the time on your device.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQS SECTION -->
+<section class="fade-in" id="faqs">
+  <div class="container">
+    <h2>❓ FAQs</h2>
+    <p class="section-intro">Click a question to see the answer.</p>
+
+    <div class="panel faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span>How long does a repair take?</span>
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>We aim to fix your phone the same day you bring it in.</p>
+      </div>
+    </div>
+
+    <div class="panel faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span>How much do repairs cost?</span>
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Screen replacement is Rs. 1500, battery change is Rs. 800, charging port repair is Rs. 500 and a software update is Rs. 300.</p>
+      </div>
+    </div>
+
+    <div class="panel faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span>When are you open?</span>
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>We are open every day, from 10 AM to 8 PM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="fade-in" id="contact">
+  <div class="container">
+    <h2>📍 Contact</h2>
+    <p class="section-intro">Visit us at the shop. We would love to help.</p>
+    <div class="contact-grid">
+      <div class="panel">
+        <h3>🏠 Address</h3>
+        <p>Add details here</p>
+      </div>
+      <div class="panel">
+        <h3>📞 Phone</h3>
+        <p>Add details here</p>
+      </div>
+      <div class="panel">
+        <h3>🕙 Hours</h3>
+        <p>Every day, 10 AM to 8 PM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <p>📱 QuickFix Mobiles · Open every day, 10 AM to 8 PM</p>
+  <p>© <span id="year"></span> QuickFix Mobiles</p>
+</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const OPEN_HOUR = 10;
+const CLOSE_HOUR = 20;
+
+// Tells the CSS that JavaScript is working, so the fade animation can run
+document.documentElement.classList.add("js");
+
+// ---------- OPEN NOW OR CLOSED ----------
+function updateShopStatus() {
+  const statusLabel = document.getElementById("shop-status");
+  const hourNow = new Date().getHours();
+  const isOpen = hourNow >= OPEN_HOUR && hourNow < CLOSE_HOUR;
+
+  if (isOpen) {
+    statusLabel.textContent = "🟢 Open now";
+    statusLabel.classList.add("open");
+    statusLabel.classList.remove("closed");
+  } else {
+    statusLabel.textContent = "🔴 Closed";
+    statusLabel.classList.add("closed");
+    statusLabel.classList.remove("open");
+  }
+}
+
+updateShopStatus();
+setInterval(updateShopStatus, 60000); // check again every minute
+
+// ---------- FADE IN ON SCROLL ----------
+const fadeSections = document.querySelectorAll(".fade-in");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: FADE_START });
+
+  fadeSections.forEach(function (section) {
+    observer.observe(section);
+  });
+} else {
+  // Very old browsers: just show everything
+  fadeSections.forEach(function (section) {
+    section.classList.add("visible");
+  });
+}
+
+// ---------- FAQS OPEN ON CLICK ----------
+const faqButtons = document.querySelectorAll(".faq-question");
+
+faqButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const item = button.parentElement;
+    const isNowOpen = item.classList.toggle("active");
+    button.setAttribute("aria-expanded", isNowOpen);
+  });
+});
+
+// ---------- FOOTER YEAR ----------
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
